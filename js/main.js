@@ -26,4 +26,5 @@ window.MetalForce = window.MetalForce || {};
   MF.initCounters();
   MF.initTimeline();
   MF.initImageFallback();
+  MF.initGalleryWhatsApp();
 })(window.MetalForce);

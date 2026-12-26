@@ -49,4 +49,30 @@ window.MetalForce = window.MetalForce || {};
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
   };
+
+  /* ---------- Galería: cada foto abre WhatsApp con su propio mensaje ----------
+     WhatsApp no permite adjuntar imágenes desde un enlace web (wa.me solo
+     acepta texto), así que el mensaje incluye el enlace directo a la foto.
+     El enlace solo se agrega cuando el sitio está publicado (http/https). */
+  MF.WHATSAPP = '50684285544';
+
+  MF.initGalleryWhatsApp = function () {
+    document.querySelectorAll('.gal[data-wa]').forEach(fig => {
+      const open = () => {
+        let text = fig.dataset.wa;
+        const img = fig.querySelector('img');
+        if (img && /^https?:$/.test(location.protocol)) {
+          text += '\n\nFoto: ' + new URL(img.getAttribute('src'), location.href).href;
+        }
+        window.open(`https://wa.me/${MF.WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      };
+
+      fig.setAttribute('role', 'link');
+      fig.setAttribute('tabindex', '0');
+      fig.addEventListener('click', open);
+      fig.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+  };
 })(window.MetalForce);
