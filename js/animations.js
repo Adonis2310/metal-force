@@ -9,6 +9,9 @@ window.MetalForce = window.MetalForce || {};
 
   /* ---------- Revelado al hacer scroll (fade / slide / glitch) ---------- */
   MF.initReveal = function () {
+    // En celular (una columna) no se escalona y se revela antes de entrar en pantalla,
+    // para que al hacer scroll el contenido ya esté visible
+    const mobile = window.matchMedia('(max-width: 640px)').matches;
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
@@ -18,7 +21,7 @@ window.MetalForce = window.MetalForce || {};
         const parent = el.parentElement;
         const sibs = [...parent.children].filter(c => c.classList.contains('reveal'));
         const i = Math.max(0, sibs.indexOf(el));
-        el.style.transitionDelay = (parent.matches('.svc-grid,.gal-grid,.stats__grid') ? i * 90 : 0) + 'ms';
+        el.style.transitionDelay = (!mobile && parent.matches('.svc-grid,.gal-grid,.stats__grid') ? i * 90 : 0) + 'ms';
 
         // Retraso progresivo para cada palabra con efecto glitch
         el.querySelectorAll('.rg').forEach((r, k) => r.style.animationDelay = (k * 120) + 'ms');
@@ -26,7 +29,8 @@ window.MetalForce = window.MetalForce || {};
         el.classList.add('in');
         io.unobserve(el);
       });
-    }, { threshold: .15, rootMargin: '0px 0px -60px 0px' });
+    }, mobile ? { threshold: 0, rootMargin: '0px 0px 25% 0px' }
+              : { threshold: .15, rootMargin: '0px 0px -60px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   };

@@ -276,7 +276,6 @@ section{position:relative}
 .svc:hover .svc__icon{color:var(--accent);transform:scale(1.12)}
 .svc h3{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,32px);text-transform:uppercase;line-height:1.02;margin:48px 0 14px}
 .svc p{color:var(--muted);font-size:14px;max-width:320px}
-.svc .code{margin-top:22px}
 
 
 /* ==========================================================================
@@ -488,6 +487,8 @@ section{position:relative}
   .header,.header.scrolled{position:absolute;background:transparent;border-bottom-color:transparent;
     backdrop-filter:none;-webkit-backdrop-filter:none}
   html{scroll-padding-top:16px}
+  /* Revelado más corto y sin desenfoque en celular: nada se ve "a medio cargar" */
+  .reveal{transform:translateY(16px);filter:none;transition:opacity .5s var(--ease), transform .5s var(--ease)}
   .hero{padding-bottom:80px}
   .stat-mini{padding:0 10px}
   .stats-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
