@@ -15,6 +15,7 @@
    11. Proceso (timeline)
    12. Nosotros
    13. Galería
+   13b. Ubicación (mapa)
    14. Estadísticas y CTA
    15. Footer
    16. Keyframes (animaciones)
@@ -113,7 +114,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;op
 
 /* Logo */
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;letter-spacing:.06em}
-.logo__mark{width:30px;height:30px;flex:none}
+.logo__mark{width:38px;height:38px;flex:none;object-fit:contain}
 .logo__mark .core{transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
 
 /* Navegación */
@@ -359,6 +360,19 @@ section{position:relative}
 
 
 /* ==========================================================================
+   13b. Ubicación (mapa)
+   ========================================================================== */
+.location{border-top:1px solid var(--line)}
+.map{position:relative;height:clamp(420px, 72vh, 760px);overflow:hidden;background:var(--placeholder);box-shadow:inset 0 0 0 1px var(--line-2)}
+/* Mapa en tonos oscuros para que combine con la página; a color al pasar el cursor */
+.map__frame{width:100%;height:100%;border:0;display:block;filter:invert(.9) hue-rotate(180deg) saturate(.7) contrast(.95);transition:filter .6s}
+.map:hover .map__frame{filter:none}
+.map__card{position:absolute;left:24px;bottom:24px;z-index:2;max-width:360px;padding:22px 24px;background:rgba(10,10,10,.92);border-left:3px solid var(--accent);backdrop-filter:blur(6px)}
+.map__label{color:var(--accent);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.map__addr{font-size:17px;font-weight:600;margin-bottom:18px}
+.map__actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ==========================================================================
    14. Estadísticas y CTA
    ========================================================================== */
 .stats{overflow:hidden}
@@ -491,6 +505,13 @@ section{position:relative}
   .specs{grid-template-columns:1fr 1fr 1fr}
 }
 
+
+/* Ubicación en móvil: tarjeta debajo del mapa */
+@media (max-width:640px){
+  .map{height:auto;display:flex;flex-direction:column}
+  .map__frame{height:60vh;min-height:340px}
+  .map__card{position:static;max-width:none}
+}
 
 /* ==========================================================================
    18. Accesibilidad (movimiento reducido)

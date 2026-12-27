@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -16,10 +17,7 @@
 <header class="header" id="header">
   <div class="wrap header__inner">
     <a href="#top" class="logo" aria-label="METAL FORCE inicio">
-      <svg class="logo__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <path d="M16 1 31 16 16 31 1 16Z" stroke="#ff4d1c" stroke-width="1.6"/>
-        <path class="core" d="M16 8 24 16 16 24 8 16Z" fill="#ff4d1c"/>
-      </svg>
+      <img class="logo__mark" src="img/logo-aguila.png" alt="" aria-hidden="true">
       METAL FORCE
     </a>
     <nav class="nav" aria-label="Principal">
@@ -27,6 +25,7 @@
       <a href="#proceso">Proceso</a>
       <a href="#nosotros">Acerca de</a>
       <a href="#galeria">Galería</a>
+      <a href="#ubicacion">Ubicación</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="header__right">
@@ -41,7 +40,8 @@
   <a href="#proceso">Proceso <span>02</span></a>
   <a href="#nosotros">Acerca de <span>03</span></a>
   <a href="#galeria">Galería <span>04</span></a>
-  <a href="#contacto">Contacto <span>05</span></a>
+  <a href="#ubicacion">Ubicación <span>05</span></a>
+  <a href="#contacto">Contacto <span>06</span></a>
   <a href="https://wa.me/50684285544?text=Buen%20d%C3%ADa%20Juan%20Daniel%2C%20me%20interesa%20hacer%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" class="btn">Solicitar cotización <span class="arr">→</span></a>
 </nav>
 
@@ -279,6 +279,32 @@
   </div>
 </section>
 
+<!-- ============ UBICACIÓN ============ -->
+<section class="section location" id="ubicacion">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title reveal-glitch reveal"><span class="rg">Ubicación</span><br><span class="rg accent">del taller</span></h2>
+      </div>
+      <p class="sec-sub reveal">550 metros este de la Escuela de Caimital. También se ofrece servicio a domicilio.</p>
+    </div>
+
+    <div class="map reveal">
+      <iframe class="map__frame" title="Mapa de ubicación del taller METAL FORCE en Caimital"
+        src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s10.064151,-85.471001!6i16!3m1!1ses!5m1!1ses"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="map__card">
+        <p class="map__label mono">Taller · Caimital</p>
+        <p class="map__addr">550 metros este de la Escuela de Caimital</p>
+        <div class="map__actions">
+          <a class="btn btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.064151,-85.471001" target="_blank" rel="noopener">Cómo llegar <span class="arr">→</span></a>
+          <a class="btn btn--sm btn--ghost" href="https://waze.com/ul?ll=10.064151,-85.471001&amp;navigate=yes" target="_blank" rel="noopener">Abrir en Waze</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ STATS ============ -->
 <section class="section stats">
   <div class="wrap">
@@ -330,10 +356,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#top" class="logo">
-          <svg class="logo__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <path d="M16 1 31 16 16 31 1 16Z" stroke="#ff4d1c" stroke-width="1.6"/>
-            <path class="core" d="M16 8 24 16 16 24 8 16Z" fill="#ff4d1c"/>
-          </svg>
+          <img class="logo__mark" src="img/logo-aguila.png" alt="" aria-hidden="true">
           METAL FORCE
         </a>
         <p>METAL FORCE | Servicios de soldadura general en Caimital. Reparación y soldadura de artículos y estructuras metálicas, en taller y a domicilio.</p>
@@ -356,6 +379,7 @@
           <li><a href="#nosotros">Acerca de</a></li>
           <li><a href="#proceso">Proceso</a></li>
           <li><a href="#galeria">Galería</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </div>
