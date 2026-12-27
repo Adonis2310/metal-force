@@ -173,7 +173,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;op
 .hero__bottom{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:40px;align-items:end;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .hero__desc{color:var(--muted);max-width:420px;font-size:15px}
 .hero__desc strong{color:var(--text);font-weight:600}
-.stats-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stats-mini{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
 .stat-mini{padding:0 22px;border-left:1px solid var(--line)}
 .stat-mini b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1;margin-bottom:8px}
 .stat-mini b i{font-style:normal;color:var(--accent)}
@@ -376,7 +376,7 @@ section{position:relative}
    14. Estadísticas y CTA
    ========================================================================== */
 .stats{overflow:hidden}
-.stats__grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats__grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:44px 28px 40px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0;padding-left:0}
 .stat__num{font-family:var(--display);font-weight:400;font-size:clamp(56px,7.5vw,116px);line-height:.9;display:flex;align-items:flex-start}
@@ -475,9 +475,6 @@ section{position:relative}
   .impact__grid,.process__grid,.about__grid{grid-template-columns:1fr}
   .process__aside{position:static}
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .stats__grid{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-left:0;padding-left:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .footer__top{grid-template-columns:1fr 1fr}
   .footer__brand{grid-column:1/-1}
 }
@@ -486,7 +483,7 @@ section{position:relative}
   .mobile-nav{inset:var(--header-h-sm) 0 0 0}
   .hero{padding-bottom:80px}
   .stat-mini{padding:0 10px}
-  .stats-mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero__bg{object-position:60% 50%;opacity:.7}
   .hero::before{background:linear-gradient(to bottom, rgba(10,10,10,.35), rgba(10,10,10,.05) 32%, rgba(10,10,10,.9) 56%, rgba(10,10,10,.95))}
   .svc-grid{grid-template-columns:1fr}
