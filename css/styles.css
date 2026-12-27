@@ -484,10 +484,10 @@ section{position:relative}
 @media (max-width:640px){
   .header__inner{height:var(--header-h-sm)}
   .mobile-nav{inset:calc(var(--header-h-sm) + env(safe-area-inset-top)) 0 0 0}
-  /* En el celular el header es siempre sólido (también arriba del todo): así Safari de iPhone
-     pinta la zona de la hora con el mismo color y no se ve contenido por detrás */
-  .header,.header.scrolled{background:var(--bg);border-bottom-color:var(--line);transition:none;
+  /* En el celular el header no acompaña el scroll: queda arriba, transparente sobre la portada */
+  .header,.header.scrolled{position:absolute;background:transparent;border-bottom-color:transparent;
     backdrop-filter:none;-webkit-backdrop-filter:none}
+  html{scroll-padding-top:16px}
   .hero{padding-bottom:80px}
   .stat-mini{padding:0 10px}
   .stats-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
