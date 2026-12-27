@@ -264,8 +264,9 @@ section{position:relative}
    10. Servicios
    ========================================================================== */
 .services{background:var(--bg)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.svc{position:relative;padding:38px 34px 42px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);overflow:hidden;transition:background .35s;min-height:330px;display:flex;flex-direction:column}
+/* Cada tarjeta lleva su propio borde (solapado 1px): no quedan líneas sueltas mientras aparecen */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:1px 0 0 1px}
+.svc{position:relative;padding:38px 34px 42px;border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--bg);overflow:hidden;transition:background .35s;min-height:330px;display:flex;flex-direction:column}
 .svc::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:width .5s var(--ease);box-shadow:0 0 14px var(--accent)}
 .svc:hover{background:var(--bg-3)}
 .svc:hover::before{width:100%}
