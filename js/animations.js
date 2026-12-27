@@ -9,8 +9,8 @@ window.MetalForce = window.MetalForce || {};
 
   /* ---------- Revelado al hacer scroll (fade / slide / glitch) ---------- */
   MF.initReveal = function () {
-    // En celular (una columna) no se escalona y se revela antes de entrar en pantalla,
-    // para que al hacer scroll el contenido ya esté visible
+    // En celular (una columna) no se escalona y se revela apenas el elemento asoma en
+    // pantalla: la animación se ve, pero rápida, sin huecos vacíos al hacer scroll
     const mobile = window.matchMedia('(max-width: 640px)').matches;
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => {
@@ -29,7 +29,7 @@ window.MetalForce = window.MetalForce || {};
         el.classList.add('in');
         io.unobserve(el);
       });
-    }, mobile ? { threshold: 0, rootMargin: '0px 0px 25% 0px' }
+    }, mobile ? { threshold: 0, rootMargin: '0px 0px -8% 0px' }
               : { threshold: .15, rootMargin: '0px 0px -60px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
