@@ -1,5 +1,5 @@
 /* ==========================================================================
-   METAL FORCE — Punto de entrada
+   IRON CORE — Punto de entrada
    --------------------------------------------------------------------------
    Orden de carga (todos con defer, en index.html):
      1. js/ui.js          → header, menú móvil, reloj
@@ -8,7 +8,7 @@
    Se usan scripts clásicos (no módulos ES) para que la página funcione
    también al abrir index.html directamente desde el disco (file://).
    ========================================================================== */
-window.MetalForce = window.MetalForce || {};
+window.IronCore = window.IronCore || {};
 
 (function (MF) {
   'use strict';
@@ -27,4 +27,5 @@ window.MetalForce = window.MetalForce || {};
   MF.initTimeline();
   MF.initImageFallback();
   MF.initGalleryWhatsApp();
-})(window.MetalForce);
+  MF.initLogoSparks();
+})(window.IronCore);

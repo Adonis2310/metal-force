@@ -1,8 +1,8 @@
 /* ==========================================================================
-   METAL FORCE — Animaciones de scroll
+   IRON CORE — Animaciones de scroll
    (revelado, contadores, timeline de proceso, fallback de imágenes)
    ========================================================================== */
-window.MetalForce = window.MetalForce || {};
+window.IronCore = window.IronCore || {};
 
 (function (MF) {
   'use strict';
@@ -85,4 +85,4 @@ window.MetalForce = window.MetalForce || {};
     document.querySelectorAll('img').forEach(img =>
       img.addEventListener('error', () => img.style.opacity = 0));
   };
-})(window.MetalForce);
+})(window.IronCore);

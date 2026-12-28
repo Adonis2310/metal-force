@@ -1,5 +1,5 @@
 /* ==========================================================================
-   METAL FORCE — Soldadura Industrial
+   IRON CORE — Soldadura Industrial
    Hoja de estilos principal
    --------------------------------------------------------------------------
    01. Variables
@@ -119,6 +119,43 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;op
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;letter-spacing:.06em}
 .logo__mark{width:38px;height:38px;flex:none;object-fit:contain}
 .logo__mark .core{transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+
+/* Nombre de la barra: cada 15 s se expande y se contrae (unos 4 s) con un cordón de soldadura debajo;
+   el resto del tiempo descansa.
+   Una chispa recorre el nombre y deja la línea al rojo vivo, que luego se enfría. */
+.header .logo{min-width:236px}                 /* reserva el ancho expandido: el menú no se mueve */
+.logo__text{position:relative;display:inline-block;white-space:nowrap;
+  animation:logoBreath 15s ease-in-out infinite, logoGlitch 20s steps(1,end) infinite}
+.logo__text::after{content:"";position:absolute;left:0;right:.1em;bottom:-6px;height:4px;border-radius:2px;
+  /* cordón de soldadura, por capas:
+     1) zona al rojo vivo que sigue a la chispa (se mueve con background-position)
+     2) volumen redondeado (brillo arriba, sombra abajo)
+     3) ondas/escamas del cordón
+     4) metal frío con colores de temple (gris azulado → morado → paja → cobre) */
+  background:
+    linear-gradient(90deg,transparent 0,rgba(170,35,10,.5) 24%,#e8420f 38%,#ff8a2a 45%,#ffd890 48.5%,#fff 50%,transparent 50%) 100% 0/200% 100% no-repeat,
+    linear-gradient(to bottom,rgba(255,255,255,.45),rgba(255,255,255,0) 45%,rgba(0,0,0,.55)),
+    radial-gradient(ellipse 4px 3px at 0 50%,transparent 55%,rgba(0,0,0,.5) 72%,rgba(255,255,255,.18) 86%,transparent 100%) 0 0/4px 100% repeat-x,
+    linear-gradient(90deg,#596069,#6a6286 20%,#8c7450 46%,#9c5a30 74%,#a9481f);
+  clip-path:inset(0 100% 0 0);
+  animation:weldBead 15s infinite}
+.logo__text::before{content:"";position:absolute;bottom:-19px;left:0;width:30px;height:30px;margin-left:-15px;z-index:2;
+  /* chispa: núcleo blanco ardiente + rayos irregulares que se desvanecen hacia afuera */
+  background:
+    radial-gradient(circle,#fff 0 9%,#fff0c4 16%,rgba(255,170,60,.75) 27%,rgba(255,77,28,.25) 40%,transparent 55%),
+    repeating-conic-gradient(from 8deg,rgba(255,236,180,.95) 0 4deg,transparent 4deg 33deg),
+    repeating-conic-gradient(from 27deg,rgba(255,150,50,.85) 0 3deg,transparent 3deg 51deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 34%,transparent 68%);
+          mask:radial-gradient(circle,#000 18%,rgba(0,0,0,.6) 34%,transparent 68%);
+  filter:drop-shadow(0 0 3px #ffb347) drop-shadow(0 0 7px rgba(255,77,28,.8));
+  animation:weldSpark 15s ease-in-out infinite, sparkFlicker .12s steps(1,end) infinite}
+/* Humo: bocanadas grises que nacen donde pasa la chispa, suben, se agrandan y se disipan */
+.logo__smoke{position:absolute;left:0;right:.1em;bottom:-5px;height:0;pointer-events:none}
+.logo__smoke i{position:absolute;left:var(--x);top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;
+  background:radial-gradient(circle,rgba(225,220,215,.8),rgba(170,165,160,.35) 50%,transparent 72%);filter:blur(2.5px);
+  opacity:0;animation:smokeRise 15s ease-out infinite;animation-delay:var(--d)}
+/* Chispas reales (canvas, js/ui.js → initLogoSparks): salen de la chispa principal hacia abajo */
+.logo__fx{position:absolute;left:-60px;top:-10px;width:360px;height:150px;pointer-events:none;z-index:3}
 
 /* Navegación */
 .nav{display:flex;gap:34px}
@@ -341,6 +378,9 @@ section{position:relative}
 .gal:hover img{transform:scale(1.1);filter:grayscale(0) contrast(1.1) brightness(.95)}
 /* Variante: foto completa sin recortar (objetos altos con fondo blanco), con aire para los textos */
 .gal--full img{object-fit:contain;background:#fff;padding:52px 24px 96px}
+/* Variante: foto panorámica a todo el ancho (varios trabajos del mismo diseño en una sola foto) */
+.gal--wide{grid-column:1/-1;grid-row:span 2}
+.gal--wide img{padding:56px 40px 104px}
 
 /* Overlays oscuro y naranja */
 .gal::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.1));transition:opacity .5s}
@@ -459,6 +499,52 @@ section{position:relative}
 /* Acercamiento lento de la foto del hero */
 @keyframes heroZoom{from{transform:scale(1.1)}to{transform:scale(1)}}
 
+/* Logo: letras que se abren y se cierran */
+@keyframes logoBreath{0%,26.67%,100%{letter-spacing:.06em}13.33%{letter-spacing:.2em}}
+/* Logo: glitch RGB cada 20 s, en una ráfaga corta de ~0,4 s (separación roja/cian, temblor e inclinación) */
+@keyframes logoGlitch{
+  0%,50%,100%{text-shadow:none;transform:none}
+  50.17%{text-shadow:-3px 0 #ff2a4f,3px 0 #00e5ff;transform:translateX(1px) skewX(-8deg)}
+  50.51%{text-shadow:3px 1px #ff2a4f,-3px -1px #00e5ff;transform:translateX(-2px)}
+  50.85%{text-shadow:-5px 0 #ff2a4f,5px 0 #00e5ff;transform:skewX(10deg)}
+  51.1%{text-shadow:2px 0 #ff2a4f,-2px 0 #00e5ff;transform:translate(2px,-1px)}
+  51.36%{text-shadow:-1px 0 #ff2a4f,1px 0 #00e5ff;transform:none}
+  51.7%{text-shadow:4px 0 #ff2a4f,-4px 0 #00e5ff;transform:translateX(-1px) skewX(-4deg)}
+  51.96%{text-shadow:none;transform:none}
+}
+/* Logo: el cordón se descubre detrás de la chispa (punta al rojo vivo), se enfría y desaparece en la espera */
+@keyframes weldBead{
+  0%{animation-timing-function:linear;clip-path:inset(0 100% 0 0);background-position:100% 0,0 0,0 0,0 0;opacity:1;
+     filter:brightness(1.1) drop-shadow(0 0 3px rgba(255,120,40,.75))}
+  13.33%{clip-path:inset(0 0 0 0);background-position:0% 0,0 0,0 0,0 0;opacity:1;
+     filter:brightness(1.1) drop-shadow(0 0 3px rgba(255,120,40,.75))}
+  19%{background-position:-45% 0,0 0,0 0,0 0;opacity:.95;filter:brightness(.85) saturate(.7) drop-shadow(0 0 0 rgba(255,120,40,0))}
+  24%,100%{clip-path:inset(0 0 0 0);background-position:-45% 0,0 0,0 0,0 0;opacity:0;
+     filter:brightness(.85) saturate(.7) drop-shadow(0 0 0 rgba(255,120,40,0))}
+}
+/* Logo: la chispa avanza con el cordón y se apaga al llegar al final */
+@keyframes weldSpark{
+  0%{animation-timing-function:linear;left:0;opacity:1}
+  13.33%{left:calc(100% - .1em);opacity:1}
+  14.93%,100%{left:calc(100% - .1em);opacity:0}
+}
+/* Logo: parpadeo y chispitas que saltan, como el arco de soldadura */
+@keyframes sparkFlicker{
+  0%{transform:rotate(0deg) scale(1)}
+  25%{transform:rotate(19deg) scale(1.35,1.1)}
+  50%{transform:rotate(-11deg) scale(.85,1.2)}
+  75%{transform:rotate(34deg) scale(1.25)}
+}
+}
+
+/* Logo: humo que sube ~2,5 s y se desvanece */
+@keyframes smokeRise{
+  0%{opacity:0;transform:translate(0,0) scale(.5)}
+  1.2%{opacity:.9}
+  16%{opacity:0;transform:translate(var(--dx),var(--up)) scale(2.6)}
+  100%{opacity:0;transform:translate(var(--dx),var(--up)) scale(2.6)}
+}
+
 /* Desplazamiento infinito de la cinta */
 @keyframes marquee{to{transform:translateX(-50%)}}
 
@@ -503,6 +589,8 @@ section{position:relative}
   .timeline__track,.timeline__fill{left:17px}
   .gal-grid{grid-template-columns:1fr;grid-auto-rows:auto}
   .gal:nth-child(n){grid-column:auto;grid-row:auto;aspect-ratio:3/4}
+  .gal--wide:nth-child(n){aspect-ratio:4/3}
+  .gal--wide img{padding:48px 12px 92px}
   .stats__grid{grid-template-columns:1fr}
   .stat{border-left:0 !important;padding-left:0 !important;border-bottom:1px solid var(--line)}
   .stat:last-child{border-bottom:0}
